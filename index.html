@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>篮球少女 · 在线试玩</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%B9%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="play.css?v=269902afbb"><link rel="modulepreload" href="./chunk-XAH53O3D.js"><link rel="modulepreload" href="./chunk-4GNL66T7.js"><link rel="modulepreload" href="./chunk-4XP74SVM.js"><link rel="modulepreload" href="./chunk-DGLUOG6U.js"><link rel="modulepreload" href="./chunk-2K33VVVV.js"><link rel="modulepreload" href="./chunk-OSZ7DOEH.js"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>篮球少女 · 在线试玩</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%B9%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="play.css?v=f54efb64ae"><link rel="modulepreload" href="./chunk-XAH53O3D.js"><link rel="modulepreload" href="./chunk-4GNL66T7.js"><link rel="modulepreload" href="./chunk-4XP74SVM.js"><link rel="modulepreload" href="./chunk-DGLUOG6U.js"><link rel="modulepreload" href="./chunk-2K33VVVV.js"><link rel="modulepreload" href="./chunk-OSZ7DOEH.js"></head>
 <body>
 <canvas id="court" aria-label="篮球场"></canvas>
 <header id="hud" hidden>
@@ -37,9 +37,8 @@
    <button type="button" data-touch-action="ultimate" hidden>必杀</button>
    <button type="button" data-touch-action="switch" hidden>变向</button>
    <button type="button" data-touch-action="tab" hidden>传球</button>
-   <button type="button" data-touch-action="reset" hidden>重置</button>
-   <button type="button" data-touch-action="jump">起跳</button>
-   <button type="button" data-touch-action="primary" data-touch-look>投篮</button>
+   <button type="button" data-touch-action="finish" hidden>上篮</button>
+   <button type="button" data-touch-action="primary">跳投</button>
   </div>
  </div>
 </div>
@@ -49,12 +48,12 @@
 <div id="score-flash" role="status" hidden><img class="score-backdrop" src="game-assets/cutin/UI_Img_Match_Cutin_Skill_Bg01.webp" alt=""><div class="score-body"><canvas id="score-portrait" aria-hidden="true"></canvas></div><div class="score-title"><img src="game-assets/cutin/UI_Img_Match_Cutin_Title_Bg_Second.webp" alt=""><div class="score-copy"><span id="score-word">命中</span><span id="score-player"></span></div><strong id="points">+2</strong></div></div>
 <main id="menu" class="veil">
  <section class="setup">
-  <div class="setup-content">
-  <h1 id="setup-title" hidden>动作测试</h1>
   <div class="setup-topbar">
    <div id="play-modes" class="play-modes" role="group" aria-label="游戏模式"><button type="button" data-format="5v5" aria-pressed="true">5v5 全场</button><button type="button" data-format="3v3" aria-pressed="false">3v3 半场</button><button type="button" data-format="1v1" aria-pressed="false">1v1</button><button type="button" data-mode="shooting" aria-pressed="false">投篮</button></div>
    <div id="difficulty-row" class="difficulty-row"><span class="mode-bar-label">AI 难度</span><div id="difficulty-modes" class="mode-options" role="group" aria-label="AI 难度"><button type="button" data-difficulty="rookie" aria-pressed="false">新秀</button><button type="button" data-difficulty="advanced" aria-pressed="false">进阶</button><button type="button" data-difficulty="elite" aria-pressed="false">精英</button><button type="button" data-difficulty="legend" aria-pressed="true">传奇</button></div></div>
   </div>
+  <div class="setup-content">
+  <h1 id="setup-title" hidden>动作测试</h1>
   <select id="lab-setup" class="lab-select" aria-label="测试场景" hidden></select>
   <div id="five-setup" hidden>
    <div class="lineup-toolbar">
@@ -141,4 +140,4 @@
   if(!window.__lqsnMenuReady)showBootError('菜单加载超时，请检查网络后点击刷新重试。');
  },45000);
 })();
-</script><script type="module" src="play.js?v=269902afbb" onerror="window.__lqsnBootFail&&window.__lqsnBootFail('菜单程序下载失败，请检查网络后点击刷新重试。')"></script></body></html>
+</script><script type="module" src="play.js?v=f54efb64ae" onerror="window.__lqsnBootFail&&window.__lqsnBootFail('菜单程序下载失败，请检查网络后点击刷新重试。')"></script></body></html>
