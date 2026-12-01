@@ -1,5 +1,5 @@
-const APP_CACHE='lqsn-app-02e62ee90a50';
-const ASSET_CACHE='lqsn-assets-d93132c56f96';
+const APP_CACHE='lqsn-app-0fb386cd5d02';
+const ASSET_CACHE='lqsn-assets-f0693c4dbaa0';
 const KEEP=new Set([APP_CACHE,ASSET_CACHE]);
 const SCOPE=new URL('./',self.location.href).pathname;
 self.addEventListener('install',()=>self.skipWaiting());
