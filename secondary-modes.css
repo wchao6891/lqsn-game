@@ -136,3 +136,34 @@
 @media(max-width:600px) {
  #menu[data-secondary] #pick-preview .pick-feature>img:is([data-character="mingyao"],[data-character="enomoto"]) {left:68%;top:37%;height:280%}
 }
+
+/* Names sit below the portraits. The face anchor is measured for each illustration. */
+#menu[data-secondary] #pick-grid .card-meta {display:none}
+#menu[data-secondary] #pick-grid.expanded-roster .card img {aspect-ratio:1.16;object-fit:cover}
+#menu[data-secondary] #pick-preview .pick-feature>img,
+#menu[data-secondary] #pick-preview .pick-feature>img:is([data-character="mingyao"],[data-character="enomoto"]) {
+ left:50%;top:28%;width:var(--portrait-width);height:auto;max-width:none;
+ object-fit:initial;transform:translate(var(--face-x),var(--face-y));
+}
+#menu[data-secondary="1v1"] #pick-preview .pick-feature-caption {max-width:calc(100% - 12px)}
+#menu[data-secondary="1v1"] #pick-preview-name,#menu[data-secondary="1v1"] #pick-rival-name {
+ font-size:clamp(20px,2.6vw,48px);overflow-wrap:anywhere;
+}
+@media(max-width:600px) {
+ #menu[data-secondary] #pick-preview .pick-feature>img,
+ #menu[data-secondary] #pick-preview .pick-feature>img:is([data-character="mingyao"],[data-character="enomoto"]) {top:34%;left:66%;width:calc(var(--portrait-width) * .68)}
+ #menu[data-secondary] #pick-preview .pick-feature-caption {max-width:57%}
+ #menu[data-secondary="1v1"] #pick-preview-name,#menu[data-secondary="1v1"] #pick-rival-name {font-size:15px}
+}
+
+#rack-guide:not([hidden]) {
+ position:fixed;z-index:5;pointer-events:none;display:grid;justify-items:center;
+ transform:translate(-50%,calc(-100% - 12px));color:#fff;font:700 13px/1.3 system-ui,sans-serif;
+ background:#133432;border:1px solid #a7ffda;border-radius:4px;padding:4px 10px 6px;
+}
+#rack-guide small {color:#a7ffda;font-size:10px;letter-spacing:.15em}
+#rack-guide b {position:absolute;bottom:-12px;width:12px;height:13px;background:#a7ffda;
+ clip-path:polygon(50% 0,100% 80%,50% 62%,0 80%);transform:rotate(var(--arrow-angle))}
+#rack-guide[data-edge="true"] {align-items:center;grid-template-columns:18px auto;transform:translate(-50%,-50%)}
+#rack-guide[data-edge="true"] b {position:static;grid-area:1/1/3/2;width:16px;height:18px}
+#rack-guide[data-edge="true"] :is(small,strong) {grid-column:2}

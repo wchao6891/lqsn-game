@@ -257,7 +257,6 @@ body:not([data-touch-input]) .scoreboard:has(#score-home-name:not([hidden])) #cl
 }
 .lineup-toolbar{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 12px;margin-bottom:8px}
 .five-header{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:6px 10px}
-#five-paces{margin:0;grid-column:2;justify-self:end}
 #opponent-modes{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0}
 #opponent-modes button{padding:6px 6px;font-size:12px;white-space:normal;line-height:1.2}
 #opponent-modes button[data-opponent-team]{border-bottom:2px solid rgba(56,189,248,.4)}
@@ -353,7 +352,6 @@ body:not([data-touch-input]) .scoreboard:has(#score-home-name:not([hidden])) #cl
 }
 @media(max-width:850px){
  .lineup-toolbar{grid-template-columns:1fr}
- #five-paces{grid-column:1;justify-self:stretch}
  #opponent-modes{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:800px){
@@ -867,7 +865,6 @@ body[data-touch-input]{--court-safe-top:env(safe-area-inset-top,0px);--court-saf
 #menu #lineup-skill-icon {background:#3e312d;border-radius:4px}
 @media(min-width:851px) {
  #menu .five-header {grid-area:1/1}
- #menu #five-paces {grid-area:1/2}
  #menu .lineup-detail header {min-height:clamp(160px,27vh,240px)}
  #menu #lineup-portrait {object-fit:cover;object-position:50% 16%}
 }
@@ -944,7 +941,6 @@ body[data-touch-input]{--court-safe-top:env(safe-area-inset-top,0px);--court-saf
  body:not([data-touch-input]):has(#score-home-name:not([hidden])) #my-ultimate {grid-row:3}
  body:not([data-touch-input]):has(#score-home-name:not([hidden])) .resource-row {grid-template-columns:2.3em minmax(0,1fr) 3.65em;gap:5px;font:italic 750 12px/1.2 system-ui}
  body:not([data-touch-input]):has(#score-home-name:not([hidden])) .resource-track {height:10px}
- body:not([data-touch-input]):has(#score-home-name:not([hidden])) #active-buffs {left:6px;right:auto;max-width:35vw}
  body:not([data-touch-input]) #match-notices #controls {position:fixed;right:16px;top:60px}
  body:not([data-touch-input]) #match-notices #controls[data-collapsed=true] {display:none}
 }
@@ -991,3 +987,16 @@ body[data-touch-input]{--court-safe-top:env(safe-area-inset-top,0px);--court-saf
 #opening-tip-cue[data-phase=press] {color:#341910;background:#ffdb85;font-size:20px}
 #opening-tip-cue[data-phase=press]::before {border-color:#fff3d1;outline:0;box-shadow:none}
 @media(prefers-reduced-motion:reduce){#my-ultimate[data-full=true] .resource-track::after{animation:none;background:none}}
+
+:is(#menu,#pause-panel,#finish,#highlight-player,#standings-dialog) :is(button,input,summary,a):focus-visible {
+ outline:3px solid #9e2e18;outline-offset:-3px;box-shadow:inset 0 0 0 5px #fff4d7;
+}
+body:not([data-touch-input]) #hud #active-buffs {
+ position:fixed;left:auto;right:var(--hud-edge,16px);top:26%;bottom:auto;display:grid;
+ justify-items:end;gap:5px;max-width:36vw;
+}
+body:not([data-touch-input]) #hud #active-buffs[hidden]{display:none}
+body:not([data-touch-input]) #hud #active-buffs .buff-pill{font-size:clamp(12px,1.1vw,16px);padding:5px 10px}
+body:not([data-touch-input]) #hud #active-buffs small{font-size:.9em}
+
+body[data-touch-input] #hud #active-buffs{position:fixed;left:auto;right:8px;top:23%;bottom:auto;justify-content:flex-end;max-width:44vw}

@@ -4,7 +4,7 @@
 #menu.roster-menu .lineup-option img,#menu.roster-menu .lineup-slot img {object-fit:cover;object-position:center;filter:none}
 #menu.roster-menu .lineup-option:hover,#menu.roster-menu .lineup-slot:hover {border-color:#bd3922}
 #menu.roster-menu .lineup-option:focus-visible,#menu.roster-menu .lineup-slot:focus-visible {outline:3px solid #39291c;outline-offset:-3px}
-@media(min-width:920px) and (min-height:550px) {
+@media(min-width:801px) {
  #menu.roster-menu {--ink-black:#27201b;--red:#c4311e;--gutter:clamp(16px,2.2vw,42px);background:#f7efdd}
  #menu.roster-menu .setup {position:relative;isolation:isolate;width:100%;height:100dvh;max-height:none;overflow:hidden;padding:clamp(12px,2vh,27px) var(--gutter) 12px;border:0;box-shadow:none;background:
  radial-gradient(ellipse at 0% 100%,#cf432316,transparent 38%),
@@ -55,7 +55,6 @@
  #menu.roster-menu .lineup-detail {position:absolute;inset:0 0 0 64%;display:block;z-index:0;isolation:isolate;overflow:hidden;pointer-events:none;border:0;clip-path:none;background:
  linear-gradient(111deg,transparent 4%,#be321f 4% 5%,transparent 5% 9%,#d84125 9% 45%,transparent 45%),
  radial-gradient(#b75c4738 .8px,transparent 1px) 0 0/4px 4px}
- #menu.roster-menu .lineup-detail::before {content:"";position:absolute;inset:-18% -35% 18% -45%;background:var(--scout-art) center 22%/cover no-repeat;filter:grayscale(1) contrast(2);opacity:.13;mix-blend-mode:multiply;z-index:-1}
  #menu.roster-menu .lineup-detail header {position:static;min-height:0;overflow:visible;background:none}
  #menu.roster-menu .lineup-art {position:absolute;inset:-5% auto auto -7%;width:106%;height:110%;z-index:-1}
  #menu.roster-menu #lineup-portrait {width:100%;height:100%;max-width:none;object-fit:contain;object-position:center top;filter:drop-shadow(2px 2px 0 #fff0cf)}
@@ -77,7 +76,7 @@
 @media(prefers-reduced-motion:no-preference){
  #menu .lineup-option:hover img {transform:scale(1.04);transition:transform .13s ease-out}
 }
-@media(min-width:920px) and (min-height:550px) {
+@media(min-width:801px) {
  #menu.roster-menu .lineup-roster {container-type:inline-size}
  #menu.roster-menu #lineup-players {grid-auto-rows:calc((100cqw - 25px) / 4 * 1.1)}
  #menu.roster-menu .lineup-option {aspect-ratio:auto;height:100%}
@@ -85,13 +84,13 @@
  #menu.roster-menu #lineup-portrait {position:absolute;left:48%;top:24%;width:var(--portrait-width);height:auto;transform:translate(var(--face-x),var(--face-y));object-fit:initial}
  #menu.roster-menu #lineup-radar .lineup-radar-stat,#menu.roster-menu #lineup-radar .lineup-radar-num {font-size:14px}
 }
-@media(min-width:920px) and (min-height:550px) {
+@media(min-width:801px) {
  #menu.roster-menu {padding:0}
  #menu.roster-menu .lineup-detail {clip-path:polygon(5% 0,100% 0,100% 100%,0 100%,0 28%)}
  #menu.roster-menu .setup-footer {padding-bottom:4px}
  #menu.roster-menu .lineup-status {font-size:clamp(11px,.85vw,14px)}
 }
-@media(max-width:600px){
+@media(max-width:800px){
  #menu.roster-menu {padding:0;background:#fff4df}
  #menu.roster-menu .setup {height:100dvh;width:100%;max-height:none;padding:9px 11px;border:0}
  #menu.roster-menu .setup-topbar {display:grid;grid-template-columns:auto 1fr;gap:4px 8px;padding-bottom:5px;margin-bottom:4px}
@@ -103,8 +102,6 @@
  #menu.roster-menu .lineup-toolbar {grid-template-columns:1fr auto;gap:5px}
  #menu.roster-menu .five-header {grid-area:1/1;gap:4px;flex-wrap:nowrap}
  #menu.roster-menu #team-name {width:6em}
- #menu.roster-menu #five-paces {grid-area:1/2}
- #menu.roster-menu #five-paces button {padding:4px}
  #menu.roster-menu #opponent-modes {grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
  #menu.roster-menu .lineup-layout {display:grid;grid-template-columns:1fr .88fr;align-items:stretch;gap:7px}
  #menu.roster-menu .lineup-section-title {font-size:15px}
@@ -132,4 +129,41 @@
  #menu.roster-menu .setup-footer {display:grid;grid-template-columns:auto 1fr;gap:4px 8px;margin-top:3px;padding-top:4px}
  #menu.roster-menu .setup-footer .start-row {grid-column:2;grid-row:1}
  #menu.roster-menu #record-last {grid-column:1/-1;grid-row:2}
+}
+#menu.roster-menu #lineup-set-captain {pointer-events:auto;display:block;margin-top:3px;padding:3px 6px;color:#fff9ee;background:#77341d;border:0;cursor:pointer}
+#menu.roster-menu #lineup-set-captain[hidden] {display:none}
+#menu.roster-menu .lineup-slot[aria-pressed="true"] {outline:3px solid #b52e17;outline-offset:-3px}
+@media(min-width:801px) {
+ #menu.roster-menu .setup-content {min-height:0;flex:1;overflow:hidden}
+ #menu.roster-menu .lineup-layout {grid-template-rows:minmax(0,1fr)}
+ #menu.roster-menu #lineup-court {margin-top:4px}
+ #menu.roster-menu #lineup-note {display:block;margin:0;height:1.5em;line-height:1.5;overflow:auto;flex:none}
+ #menu.roster-menu #lineup-note:empty {display:block;visibility:hidden}
+ #menu.roster-menu .lineup-slot {height:min(29%,15.8vh)}
+}
+@media(min-width:801px) and (max-height:580px) {
+ #menu.roster-menu .setup {padding-block:5px}
+ #menu.roster-menu .setup-topbar {margin-bottom:2px}
+ #menu.roster-menu .game-wordmark img {max-height:10vh}
+ #menu.roster-menu #play-modes button {min-height:24px;padding-block:2px}
+ #menu.roster-menu #lineup-note {height:1.2em;font-size:10px}
+ #menu.roster-menu .setup-footer {min-height:32px}
+ #menu.roster-menu #start {padding-block:4px;font-size:22px}
+ #menu.roster-menu .lineup-skill {min-height:27px;bottom:21%}
+ #menu.roster-menu .lineup-status {bottom:7%;font-size:10px}
+}
+#menu .portrait-loading::after {content:"";position:absolute;left:50%;top:28%;width:71.43%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;background:var(--preview-face) center/contain no-repeat;z-index:-1}
+#menu .lineup-art.portrait-loading::after {left:48%;top:24%}
+@media(max-width:600px) {#menu .pick-feature.portrait-loading::after {left:66%;top:34%;width:49%}}
+#menu .portrait-loading>img {visibility:hidden}
+@media(max-width:800px) {
+ #menu.roster-menu .setup {display:flex;flex-direction:column;overflow:hidden}
+ #menu.roster-menu .setup-content,#menu.roster-menu #five-setup {display:flex;flex:1;min-height:0;flex-direction:column;overflow:hidden;padding:0}
+ #menu.roster-menu .lineup-layout {flex:1;min-height:0;grid-template-rows:minmax(0,42%) minmax(0,1fr)}
+ #menu.roster-menu .lineup-layout>section {min-height:0}
+ #menu.roster-menu .lineup-roster {display:flex;flex-direction:column;overflow:hidden}
+ #menu.roster-menu #lineup-players {flex:1;min-height:0;overflow-y:auto;align-content:start}
+ #menu.roster-menu #lineup-radar {flex:1;min-height:0}
+ #menu.roster-menu #lineup-note {height:1.5em;margin:0;flex:none;overflow:auto}
+ #menu.roster-menu .setup-footer {flex:none}
 }
