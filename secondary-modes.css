@@ -1,0 +1,138 @@
+/* Character selection for the individual, half-court and shooting modes. */
+#menu[data-secondary] .setup-content {
+ display:grid;grid-template-columns:minmax(240px,.84fr) minmax(0,1.65fr);
+ align-content:start;align-items:stretch;gap:12px 20px;padding:4px 2px 2px;
+}
+#menu[data-secondary] #shooting-modes {grid-column:1/-1;margin:0;gap:6px}
+#menu[data-secondary="shooting"] #shooting-modes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#menu[data-secondary] #shooting-modes button {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 12px;padding:8px 10px;font-weight:850}
+#menu[data-secondary] #shooting-modes small {font-size:11px;font-weight:550}
+#menu[data-secondary] #pick-preview {
+ display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;place-content:stretch;align-items:stretch;grid-column:1;gap:8px;
+ padding:0;margin:0;border:0;background:none;min-width:0;
+}
+#menu[data-secondary] .pick-feature,.skill-studio .lab-feature {
+ position:relative;isolation:isolate;overflow:hidden;min-width:0;color:#27201f;border:2px solid #302722;
+ background:linear-gradient(126deg,transparent 0 29%,#f25d35 29% 37%,#c83220 37% 70%,transparent 70%),
+ radial-gradient(#a6835c70 .8px,transparent 1px) 0 0/5px 5px,#f5e5c8;
+}
+#menu[data-secondary] .pick-feature>img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:right center;border:0;border-radius:0;background:none}
+#menu[data-secondary] #pick-preview-portrait {width:100%;height:100%;background:none;border:0;object-fit:contain}
+#menu[data-secondary] .pick-feature-caption {position:absolute;bottom:15px;left:12px;max-width:95%;display:grid;justify-items:start;gap:3px}
+#menu[data-secondary] .pick-feature-caption>strong,#menu[data-secondary] #pick-preview-name,.skill-studio .lab-feature strong {
+ display:block;width:fit-content;background:#fff8e8;color:#211d1a;padding:2px 9px 3px 5px;
+ font:italic 950 clamp(21px,2.4vw,36px)/1.05 system-ui,sans-serif;letter-spacing:-.08em;
+ box-shadow:3px 3px #26201c;
+}
+#menu[data-secondary] .pick-feature-caption>small,#menu[data-secondary] .pick-feature-caption>span,#menu[data-secondary] .pick-preview-top,#menu[data-secondary] .pick-preview-skill {
+ margin:0;padding:2px 6px;color:#fff7e7;background:#392b23;border:0;border-radius:0;line-height:1.2;
+}
+#menu[data-secondary] #pick-preview-role,#menu[data-secondary] #pick-preview-skill-name {color:inherit}
+#menu[data-secondary] #pick-preview-tag {color:#4a3527;background:#fff4e4}
+#menu[data-secondary] .pick-preview-skill {gap:4px;font-size:12px}
+#menu[data-secondary] #pick-preview-skill-icon {width:21px;height:21px}
+#menu[data-secondary] #pick-rival {background:linear-gradient(125deg,transparent 25%,#7494a8 25% 35%,#3f576a 35% 72%,transparent 72%),#d7dfdc}
+#menu[data-secondary] #pick-grid {grid-column:2;gap:12px}
+#menu[data-secondary] #pick-grid>div {min-width:0}
+#menu[data-secondary] #pick-grid h2,.skill-studio .sec-title {
+ margin:0 0 6px;padding:4px 0 6px;border-bottom:2px solid #32271e;
+ color:#28201b;font:italic 900 19px/1.1 system-ui,sans-serif;
+}
+#menu[data-secondary] #pick-grid.expanded-roster .cards {
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:0 2px 3px 0;
+ max-height:clamp(286px,54dvh,500px);scrollbar-color:#94765c #efdfc6;scrollbar-gutter:auto;
+}
+#menu[data-secondary="1v1"] #pick-grid.expanded-roster .cards {grid-template-columns:repeat(3,minmax(0,1fr))}
+#menu[data-secondary] #pick-grid .card {display:grid;grid-template-rows:1fr auto;text-align:center;min-width:0;align-items:stretch}
+#menu[data-secondary] #pick-grid .card img {grid-area:1/1;height:clamp(40px,6.5dvh,68px);width:100%;object-fit:contain;object-position:50% 54%;filter:none}
+#menu[data-secondary] #pick-grid .card-meta {grid-area:1/1;align-self:start;justify-content:flex-end;padding:2px;pointer-events:none}
+#menu[data-secondary] #pick-grid .card-meta .rarity-badge {display:none}
+#menu[data-secondary] #pick-grid .card-role {background:#fff8e5ef;color:#593b2c;padding:1px 3px;font-size:9px;line-height:1.2}
+#menu[data-secondary] #pick-grid .card-name {grid-area:2/1;padding:3px 1px;min-height:0;font-size:12px;line-height:1.22}
+#menu[data-secondary] [hidden],.skill-studio [hidden] {display:none!important}
+
+/* The local studio keeps the live court separate from its controls. */
+.skill-studio {--bg:#282320;--text:#302723;--muted:#655547;--panel:#fff6e5;--border:#c6af90;--accent:#ac301b;--accent-2:#85331e}
+.skill-studio #app {grid-template-columns:clamp(308px,29vw,422px) minmax(0,1fr)}
+.skill-studio aside {gap:7px;padding:12px;border-right:3px solid #2c241e;background:var(--panel);scrollbar-color:#957758 #f4e5d0}
+.skill-studio aside>* {flex:none}
+.skill-studio h1 {margin:0;color:#27201c;font:italic 950 25px/1 system-ui;letter-spacing:-.08em}
+.skill-studio h1 small {font:700 10px/1.5 system-ui;letter-spacing:0;vertical-align:middle;background:#32271f;color:#fff5e4;padding:2px 4px;margin-left:5px}
+.skill-studio .lab-feature {height:112px;background-color:#f4d7b3}
+.skill-studio .lab-feature img {position:absolute;width:100%;height:235%;inset:-2% 0 auto;object-fit:contain;object-position:100% 0}
+.skill-studio .lab-feature>div {position:absolute;bottom:9px;left:8px;display:grid;gap:4px;justify-items:start}
+.skill-studio .lab-feature strong {font-size:25px}
+.skill-studio .lab-feature span {background:#ac301b;color:white;padding:2px 6px;font-weight:800}
+.skill-studio .sec-title {margin:3px 0 0;padding:4px 0;font-size:16px}
+.skill-studio .box {background:transparent;border:0;padding:0;border-radius:0}
+.skill-studio button {color:#392b23;background:#fffaf0;border:1px solid #ad9171;border-radius:2px;line-height:1.2}
+.skill-studio button:hover,.skill-studio button:focus-visible {background:#f4e3c8;color:#40291a}
+.skill-studio button[aria-pressed=true],.skill-studio button.action-go {color:white;background:#a92d1a;border-color:#812515}
+.skill-studio .action-btn {padding:6px 7px}
+.skill-studio .char-btn img {background:#f0ddbd;object-fit:contain}
+.skill-studio .group-label {color:#73452c}
+.skill-studio #events-log {color:#403228;background:#f1e4cf;border-left:3px solid #a7482a}
+.skill-studio .buff-pill {color:#315342;background:#dcead7;border-color:#93a98e}
+.skill-studio :is(.chip,#keys-hint,#toast,#loading-mask) {color:#fff6e7}
+@media(max-width:850px) {
+ #menu[data-secondary] .setup-content {grid-template-columns:minmax(160px,.7fr) minmax(0,1.5fr);gap:8px}
+ #menu[data-secondary] #pick-grid.expanded-roster .cards {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #menu[data-secondary="1v1"] #pick-grid.expanded-roster .cards {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:600px) {
+ #menu[data-secondary] .setup-content {display:flex;flex-direction:column;gap:8px}
+ #menu[data-secondary] #pick-preview {display:flex;gap:6px;height:114px;flex:none}
+ #menu[data-secondary] .pick-feature {flex:1}
+ #menu[data-secondary] .pick-feature>img,#menu[data-secondary] #pick-preview-portrait {width:100%;height:165%;object-position:100% 0}
+ #menu[data-secondary] .pick-feature-caption {bottom:5px;left:4px;gap:2px}
+ #menu[data-secondary] .pick-feature-caption>strong,#menu[data-secondary] #pick-preview-name {font-size:19px}
+ #menu[data-secondary] #pick-preview-tag {display:none}
+ #menu[data-secondary] #pick-grid {grid-template-columns:1fr;gap:12px}
+ #menu[data-secondary="1v1"] #pick-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #menu[data-secondary] #pick-grid .card-role {display:none}
+ #menu[data-secondary] #pick-grid .card-name {font-size:11px}
+ .skill-studio #app {display:flex;flex-direction:column-reverse}
+ .skill-studio main {flex:0 0 45%;min-height:0}
+ .skill-studio aside {flex:1;min-height:0;padding:9px;border:0;border-top:2px solid #302721}
+ .skill-studio .lab-feature {height:82px}
+}
+
+@media(min-width:851px) {
+ #menu[data-secondary] {padding:0;background:#f6edda}
+ #menu[data-secondary] .setup {width:100%;max-width:none;height:100dvh;max-height:none;overflow:hidden;padding:clamp(12px,2vh,24px) clamp(18px,2.3vw,48px);border:0;border-radius:0;box-shadow:none;background:radial-gradient(#88663b32 .7px,transparent 1px) 0 0/5px 5px,#faf1df}
+ #menu[data-secondary] .setup-topbar {min-height:62px;margin-bottom:12px;padding:0 0 8px;gap:18px}
+ #menu[data-secondary] .game-wordmark img {width:clamp(145px,15vw,230px);max-height:9vh}
+ #menu[data-secondary] #play-modes button {padding:7px 18px;border:0;background:#312820;color:#fff2df;transform:skew(-8deg)}
+ #menu[data-secondary] #play-modes button[aria-pressed=true] {background:#bf321e}
+ #menu[data-secondary] .setup-content {display:grid;flex:1;min-height:0;grid-template: minmax(0,1fr) / minmax(0,1fr) minmax(0,1fr);align-content:stretch;gap:12px 20px;overflow:hidden;scrollbar-gutter:auto;padding:0}
+ #menu[data-secondary="shooting"] .setup-content {grid-template-rows:auto minmax(0,1fr)}
+ #menu[data-secondary="1v1"] .setup-content {grid-template-columns:minmax(0,23fr) minmax(0,54fr) minmax(0,23fr);gap:12px}
+ #menu[data-secondary] #pick-preview {min-height:0}
+ #menu[data-secondary="1v1"] #pick-preview {grid-column:2;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ #menu[data-secondary] .pick-feature {border:0;border-bottom:5px solid #31251d}
+ #menu[data-secondary] .pick-feature>img,#menu[data-secondary] #pick-preview-portrait {width:100%;height:160%;object-fit:cover;object-position:50% 0}
+ #menu[data-secondary] .pick-feature-caption {left:clamp(6px,1.4vw,24px);bottom:18px;gap:5px}
+ #menu[data-secondary] .pick-feature-caption>strong,#menu[data-secondary] #pick-preview-name {font-size:clamp(30px,3.8vw,68px)}
+ #menu[data-secondary] #pick-grid {display:contents}
+ #menu[data-secondary] #pick-grid>div {min-height:0;display:flex;flex-direction:column}
+ #menu[data-secondary="1v1"] #pick-grid>div:first-child {grid-column:1;grid-row:1}
+ #menu[data-secondary="1v1"] #enemy-setup {grid-column:3;grid-row:1}
+ #menu[data-secondary] #pick-grid h2 {font-size:clamp(19px,1.8vw,30px);border-left:5px solid #bc331f;padding-left:7px}
+ #menu[data-secondary] #pick-grid.expanded-roster .cards {flex:1;min-height:0;max-height:none;align-content:start;grid-template-columns:repeat(5,minmax(0,1fr));overflow-y:auto}
+ #menu[data-secondary="1v1"] #pick-grid.expanded-roster .cards {grid-template-columns:repeat(3,minmax(0,1fr))}
+ #menu[data-secondary] #pick-grid.expanded-roster .card img {height:auto;max-height:none;aspect-ratio:1.32;object-fit:cover;object-position:center}
+ #menu[data-secondary] .setup-footer {flex-wrap:nowrap;margin-top:10px;padding:5px 6px 3px;border-top:2px solid #31251d}
+ #menu[data-secondary] .start-row {margin:0 0 0 auto;width:auto}
+ #menu[data-secondary] #start {width:auto;color:#fff5df;font:italic 950 clamp(20px,2.3vw,38px)/1.1 system-ui;padding:9px clamp(30px,4vw,88px);border:2px solid #37251c;transform:skew(-10deg);box-shadow:4px 4px #33231a}
+ #menu[data-secondary] #start::after {content:"»";margin-left:.5em}
+}
+
+/* These raised-ball poses place the face near the middle of the original art. */
+#menu[data-secondary] #pick-preview .pick-feature>img:is([data-character="mingyao"],[data-character="enomoto"]),
+.skill-studio #lab-feature-art:is([data-character="mingyao"],[data-character="enomoto"]) {
+ top:30%;left:50%;width:auto;height:174%;max-width:none;object-fit:contain;transform:translate(-50%,-45%);
+}
+.skill-studio #lab-feature-art:is([data-character="mingyao"],[data-character="enomoto"]) {left:76%;top:44%;height:350%}
+@media(max-width:600px) {
+ #menu[data-secondary] #pick-preview .pick-feature>img:is([data-character="mingyao"],[data-character="enomoto"]) {left:68%;top:37%;height:280%}
+}
