@@ -1,5 +1,5 @@
-const APP_CACHE='lqsn-app-4a9a61ccca23';
-const ASSET_CACHE='lqsn-assets-c379880c212c';
+const APP_CACHE='lqsn-app-83ce86ae29a4';
+const ASSET_CACHE='lqsn-assets-9a838d84d2be';
 const KEEP=new Set([APP_CACHE,ASSET_CACHE]);
 const SCOPE=new URL('./',self.location.href).pathname;
 self.addEventListener('install',()=>self.skipWaiting());
@@ -22,7 +22,7 @@ self.addEventListener('fetch',event=>{
  const path=url.pathname;
  if(!path.startsWith(SCOPE))return;
  const rel=path.slice(SCOPE.length);
- if(!rel||rel==='sw.js'||rel.endsWith('.html')||request.mode==='navigate')return;
+ if(!rel||rel==='pvp-config.json'||rel.startsWith('pvp/')||rel==='sw.js'||rel.endsWith('.html')||request.mode==='navigate')return;
  const bucket=(rel.startsWith('game-assets/')||rel.startsWith('vendor/'))?ASSET_CACHE:APP_CACHE;
  event.respondWith((async()=>{
   try{

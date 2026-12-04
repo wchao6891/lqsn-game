@@ -23,8 +23,6 @@
  #menu.roster-menu .setup-content {display:flex;flex-direction:column;overflow:visible;padding:0;scrollbar-gutter:auto}
  #menu.roster-menu #five-setup {flex:1;min-height:0;display:flex;flex-direction:column}
  #menu.roster-menu .lineup-toolbar {width:62%;gap:4px 8px;border-block:1px solid #ad9b81;padding:5px 0;margin-bottom:9px}
- #menu.roster-menu #opponent-modes {gap:2px}
- #menu.roster-menu #opponent-modes button {font-size:clamp(10px,.84vw,14px);padding:4px 2px}
  #menu.roster-menu .lineup-layout {display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);width:62%;flex:1;min-height:0;gap:clamp(9px,1.4vw,28px)}
  #menu.roster-menu .lineup-board,#menu.roster-menu .lineup-roster {display:flex;flex-direction:column;padding:0;min-height:0;background:none;clip-path:none;border:0}
  #menu.roster-menu .lineup-section-title {color:#271e17;font-size:clamp(19px,2vw,36px);letter-spacing:-.05em;line-height:1.05;border-left:5px solid #bb331d;padding-left:7px;margin-bottom:4px}
@@ -102,7 +100,6 @@
  #menu.roster-menu .lineup-toolbar {grid-template-columns:1fr auto;gap:5px}
  #menu.roster-menu .five-header {grid-area:1/1;gap:4px;flex-wrap:nowrap}
  #menu.roster-menu #team-name {width:6em}
- #menu.roster-menu #opponent-modes {grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
  #menu.roster-menu .lineup-layout {display:grid;grid-template-columns:1fr .88fr;align-items:stretch;gap:7px}
  #menu.roster-menu .lineup-section-title {font-size:15px}
  #menu.roster-menu .lineup-board {grid-column:1;grid-row:1;display:flex;flex-direction:column;padding:4px}
