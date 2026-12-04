@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>篮球少女 · 在线试玩</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%B9%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="play.css?v=0700bce0fd"><link rel="stylesheet" href="roster-screen.css?v=0700bce0fd"><link rel="stylesheet" href="match-dialogs.css?v=0700bce0fd"><link rel="stylesheet" href="secondary-modes.css?v=0700bce0fd"><link rel="modulepreload" href="./chunk-VX6GU6QB.js"><link rel="modulepreload" href="./chunk-CF4GRRIQ.js"><link rel="modulepreload" href="./chunk-UGZ2VEXH.js"><link rel="modulepreload" href="./chunk-6JBT2IYD.js"><link rel="modulepreload" href="./chunk-A3Y4CXES.js"><link rel="modulepreload" href="./chunk-OSZ7DOEH.js"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>篮球少女 · 在线试玩</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%B9%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="play.css?v=d50f163a74"><link rel="stylesheet" href="roster-screen.css?v=d50f163a74"><link rel="stylesheet" href="match-dialogs.css?v=d50f163a74"><link rel="stylesheet" href="secondary-modes.css?v=d50f163a74"><link rel="modulepreload" href="./chunk-QZP2Q4V3.js"><link rel="modulepreload" href="./chunk-2LWQXDRK.js"><link rel="modulepreload" href="./chunk-YUINJKVF.js"><link rel="modulepreload" href="./chunk-I5YPFT35.js"><link rel="modulepreload" href="./chunk-2K33VVVV.js"><link rel="modulepreload" href="./chunk-OSZ7DOEH.js"></head>
 <body>
 <canvas id="court" aria-label="篮球场"></canvas>
 <header id="hud" hidden>
@@ -63,7 +63,6 @@
   <div class="setup-topbar">
    <strong class="game-wordmark"><img src="game-assets/wordmark.webp" alt="篮球少女"></strong>
    <div id="play-modes" class="play-modes" role="group" aria-label="游戏模式"><button type="button" data-format="5v5" aria-pressed="true">5v5 全场</button><button type="button" data-format="3v3" aria-pressed="false">3v3 半场</button><button type="button" data-format="1v1" aria-pressed="false">1v1</button><button type="button" data-mode="shooting" aria-pressed="false">投篮</button><button type="button" id="open-pvp" aria-haspopup="dialog">在线对战</button></div>
-   <div id="difficulty-row" class="difficulty-row"><span class="mode-bar-label">AI 难度</span><div id="difficulty-modes" class="mode-options" role="group" aria-label="AI 难度"><button type="button" data-difficulty="rookie" aria-pressed="false">新秀</button><button type="button" data-difficulty="advanced" aria-pressed="false">进阶</button><button type="button" data-difficulty="elite" aria-pressed="false">精英</button><button type="button" data-difficulty="legend" aria-pressed="true">传奇</button></div></div>
   </div>
   <div class="setup-content">
   <h1 id="setup-title" hidden>动作测试</h1>
@@ -128,8 +127,8 @@
  <div class="highlight-controls"><button id="highlight-play" type="button" hidden>重播</button><button id="highlight-camera" type="button" aria-pressed="false">侧面镜头</button><button id="highlight-save" type="button">保存画面</button><button id="highlight-record" type="button" hidden>保存视频</button><button id="highlight-close" type="button">返回结算</button><small id="highlight-save-status" role="status"></small></div>
 </section>
 <dialog id="pvp-lobby" aria-labelledby="pvp-title">
- <header class="pvp-head"><h2 id="pvp-title">在线对战</h2><button type="button" id="pvp-close" aria-label="关闭在线大厅">关闭</button></header>
- <div class="pvp-tabs" role="group" aria-label="对战网络"><button type="button" data-pvp-network="online" aria-pressed="true">公网</button><button type="button" data-pvp-network="lan" aria-pressed="false">局域网</button></div>
+ <header class="pvp-head"><h2 id="pvp-title">对战大厅</h2><div class="pvp-head-actions"><button type="button" id="pvp-ranks-open" aria-haspopup="dialog">战绩</button><button type="button" id="pvp-close" aria-label="关闭在线大厅">×</button></div></header>
+ <div class="pvp-profile"><div class="pvp-tabs" role="group" aria-label="对战网络"><button type="button" data-pvp-network="online" aria-pressed="true">公网</button><button type="button" data-pvp-network="lan" aria-pressed="false">局域网</button></div><label for="pvp-name">玩家昵称<input id="pvp-name" autocomplete="nickname" dir="auto" placeholder="1～16 个字"></label></div>
  <section id="pvp-lan-entry" hidden>
   <label for="pvp-lan-address">局域网主机地址</label>
   <form id="pvp-lan-form"><input id="pvp-lan-address" required placeholder="主机显示的局域网链接" autocapitalize="off" spellcheck="false"><button type="submit">打开主机</button></form>
@@ -137,20 +136,33 @@
  </section>
  <div id="pvp-panels">
   <section class="pvp-match">
-   <label for="pvp-name">比赛昵称</label><input id="pvp-name" autocomplete="nickname" dir="auto" placeholder="输入昵称">
-   <div id="pvp-formats" class="pvp-tabs" role="group" aria-label="匹配赛制"><button type="button" data-pvp-format="5v5" aria-pressed="true">5v5 全场</button><button type="button" data-pvp-format="1v1" aria-pressed="false">1v1 单挑</button></div>
-   <div class="pvp-lineup-title"><b>出战球员</b><button type="button" id="pvp-edit">调整阵容</button></div>
-   <ol id="pvp-roster"></ol>
-   <button type="button" id="pvp-queue">开始匹配</button>
+   <div id="pvp-browse">
+    <div class="pvp-section-head"><h3>公开房间</h3><button type="button" id="pvp-refresh">刷新</button></div>
+    <p id="pvp-room-list-status" role="status"></p><ul id="pvp-room-list" aria-label="可加入的房间"></ul>
+    <footer class="pvp-create-bar"><div id="pvp-formats" class="pvp-tabs" role="group" aria-label="建房赛制"><button type="button" data-pvp-format="5v5" aria-pressed="true">5v5 全场</button><button type="button" data-pvp-format="3v3">3v3 半场</button><button type="button" data-pvp-format="1v1">1v1 单挑</button></div>
+    <button type="button" id="pvp-create">创建房间</button></footer>
+   </div>
+   <section id="pvp-room" hidden>
+    <div class="pvp-section-head"><h3 id="pvp-room-title"></h3><button type="button" id="pvp-leave-room">离开房间</button></div>
+    <p id="pvp-room-rule">点击自己的席位换球员，点击空位换座。其余席位由电脑补齐。</p>
+    <div id="pvp-teams"></div><button type="button" id="pvp-start-room">开始比赛</button>
+   </section>
    <span id="pvp-status" role="status"></span>
   </section>
-  <section class="pvp-ranks">
-   <h3 id="pvp-rank-title">公网积分榜</h3>
-   <div class="pvp-tabs" role="group" aria-label="榜单周期"><button type="button" data-pvp-period="daily" aria-pressed="true">日榜</button><button type="button" data-pvp-period="all" aria-pressed="false">总榜</button></div>
-   <div class="pvp-table"><table hidden id="pvp-ranking-table"><thead><tr><th scope="col">排名</th><th scope="col">昵称</th><th scope="col">胜 / 平 / 负</th><th scope="col">积分</th></tr></thead><tbody id="pvp-rows"></tbody></table></div>
-   <p id="pvp-rank-status" role="status"></p><small id="pvp-rank-rule"></small>
-  </section>
  </div>
+</dialog>
+<dialog id="pvp-ranks" class="pvp-secondary" aria-labelledby="pvp-rank-title">
+ <header class="pvp-head"><h2 id="pvp-rank-title">战绩</h2><form method="dialog"><button aria-label="返回对战大厅">×</button></form></header>
+ <section class="pvp-ranks">
+   <div class="pvp-tabs" role="group" aria-label="榜单周期"><button type="button" data-pvp-period="daily" aria-pressed="true">日榜</button><button type="button" data-pvp-period="all" aria-pressed="false">总榜</button></div>
+   <div class="pvp-table"><table hidden id="pvp-ranking-table"><thead><tr><th scope="col">排名</th><th scope="col">玩家昵称</th><th scope="col">胜</th><th scope="col">平</th><th scope="col">负</th><th scope="col">积分</th></tr></thead><tbody id="pvp-rows"></tbody></table></div>
+   <p id="pvp-rank-status" role="status"></p><small id="pvp-rank-rule"></small>
+ </section>
+</dialog>
+<dialog id="pvp-picker" class="pvp-secondary" aria-labelledby="pvp-pick-title">
+ <header class="pvp-head"><h2 id="pvp-pick-title">选择联机球员</h2></header>
+ <div id="pvp-picks" role="group" aria-label="联机球员"></div>
+ <footer class="pvp-picker-footer"><span id="pvp-pick-status" role="status"></span><button type="button" id="pvp-pick-cancel">取消</button><button type="button" id="pvp-pick-confirm">确认球员</button></footer>
 </dialog>
 <dialog id="standings-dialog" class="dialog" aria-labelledby="standings-title">
  <div class="five-header"><h2 id="standings-title">本机积分榜</h2><form method="dialog"><button aria-label="关闭积分榜">关闭</button></form></div>
@@ -192,4 +204,4 @@
   if(!window.__lqsnMenuReady)showBootError('菜单加载超时，请检查网络后点击刷新重试。');
  },45000);
 })();
-</script><script type="module" src="play.js?v=0700bce0fd" onerror="window.__lqsnBootFail&&window.__lqsnBootFail('菜单程序下载失败，请检查网络后点击刷新重试。')"></script></body></html>
+</script><script type="module" src="play.js?v=d50f163a74" onerror="window.__lqsnBootFail&&window.__lqsnBootFail('菜单程序下载失败，请检查网络后点击刷新重试。')"></script></body></html>
