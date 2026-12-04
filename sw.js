@@ -1,4 +1,4 @@
-const APP_CACHE='lqsn-app-9cd8a7cf44ce';
+const APP_CACHE='lqsn-app-e7208fb0c792';
 const ASSET_CACHE='lqsn-assets-9a838d84d2be';
 const KEEP=new Set([APP_CACHE,ASSET_CACHE]);
 const SCOPE=new URL('./',self.location.href).pathname;
