@@ -1582,3 +1582,56 @@ body:not([data-touch-input]):has(#hud[data-five-court=true]) {
  body:not([data-touch-input]) #hud[data-five-court=true]:has(#score-home-name)>#controlled-portrait.player-hud {width:clamp(70px,6.4vw,98px)}
  body:not([data-touch-input]):has(#hud[data-five-court=true]) #player-resources {left:calc(25px + clamp(70px,6.4vw,98px));bottom:18px;min-height:0;padding-left:8px}
 }
+
+/* Rasterized from the same gold shadows and team gradients. Keep the original
+   card dimensions, text, portrait cropping and compositor animations. */
+body[data-software-card-art] {
+ & #team-player-cards .team-player-card[data-full=true] {box-shadow:none}
+ & #team-player-cards .team-player-card[data-full=true][data-empty=false]::after {
+  content:"";position:absolute;inset:-1px;pointer-events:none;
+  border-image:url("game-assets/ui/full-card-outer.png") 44 fill / 22px / 14px stretch
+ }
+ & #team-player-cards .team-player-card[data-full=true]::before {
+  box-shadow:none;background-image:url("game-assets/ui/full-card-sheen.png");
+  border-image:url("game-assets/ui/full-card-inner.png") 44 fill / 22px / 14px stretch
+ }
+ & #hud[data-five-court=true]:has(#team-player-cards) #npc-skill-feed>div[data-side] {
+  background-image:var(--feed-backplate);background-size:100% 100%
+ }
+ & #npc-skill-feed>div[data-side=ally] {--feed-backplate:url("game-assets/ui/feed-ally.png")}
+ & #npc-skill-feed>div[data-side=opponent] {--feed-backplate:url("game-assets/ui/feed-opponent.png")}
+}
+
+/* The track, release cue and cursor stay live. Reuse the original soft edges at every power value. */
+body[data-software-card-art]:has(#hud[data-five-court=true]) #shot-meter {
+ background:transparent;border-color:transparent;box-shadow:none;
+ &::before {content:"";position:absolute;inset:-29px;background:url("game-assets/ui/meter-short.png") center/100% 100% no-repeat}
+ &[data-zone=ready]::before {background-image:url("game-assets/ui/meter-ready.png")}
+ &:not([data-point=true]) .meter-green {
+  border-color:transparent;background:transparent;box-shadow:none;
+  &::before {content:"";position:absolute;inset:-1px;border-image:url("game-assets/ui/meter-window-short.png") 49 fill / 24.5px / 18px stretch}
+ }
+ &[data-zone=ready]:not([data-point=true]) .meter-green::before {border-image-source:url("game-assets/ui/meter-window-ready.png")}
+}
+body[data-software-card-art] #hud[data-five-court=true] #npc-skill-feed>div[data-kind=score] strong b[data-points] {
+ position:relative;color:transparent;text-shadow:none;
+ &::after {content:"";position:absolute;inset:-.4em;background:var(--point-ink) center/100% 100% no-repeat}
+ &[data-points="1"] {--point-ink:url("game-assets/ui/shot-points-1.png")}
+ &[data-points="2"] {--point-ink:url("game-assets/ui/shot-points-2.png")}
+ &[data-points="3"] {--point-ink:url("game-assets/ui/shot-points-3.png")}
+}
+
+body[data-software-card-art]:has(#hud[data-five-court=true]) {
+ & #player-resources #my-ultimate[data-full=true] {
+  --fill:url("game-assets/ui/energy-full.png") center/100% 100%;
+  & .resource-track {
+   box-shadow:none;border-color:transparent;
+   border-image:url("game-assets/ui/energy-track-glow.png") 40 fill / 20px / 15px stretch
+  }
+  @media(prefers-reduced-motion:no-preference){
+   & .resource-track::after {background:url("game-assets/ui/energy-sweep.png") center/100% 100%}
+  }
+ }
+ & #shot-meter .meter-track::before {background:url("game-assets/ui/meter-power.png") center/100% 100%}
+ & #shot-meter[data-zone=strong] .meter-track::before {background-image:url("game-assets/ui/meter-strong.png")}
+}
